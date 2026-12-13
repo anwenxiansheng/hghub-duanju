@@ -6,7 +6,7 @@
 export const meta = {
   id: 'roushipin.source',
   name: '肉视频短剧',
-  version: '1.0.0',
+  version: '1.0.1',
   protocol: 1,
   description: '肉视频短剧（rou.video）：AI短剧推荐、最新与标签分类、搜索、详情分集与 HLS 播放。每集对应独立视频 ID，播放走 /api/hls/ 接口。',
   author: 'community',
@@ -18,6 +18,7 @@ export const meta = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
   },
   timeouts: { read: 15, playback: 20 },
+  features: ['transform.segment'],
 };
 
 const SITE = 'https://rou.video';
@@ -140,6 +141,104 @@ export default function (hg) {
       if (textOf(sections[i].first('h2')) === 'AI短劇') return cardsOf(sections[i]);
     }
     return cardsOf(got.doc);
+  }
+
+  function inflateZlib(bytes) {
+    let pos = 0, bitBuf = 0, bitCnt = 0;
+    const out = [];
+    function bits(n) {
+      while (bitCnt < n) { bitBuf |= bytes[pos++] << bitCnt; bitCnt += 8; }
+      const v = bitBuf & ((1 << n) - 1); bitBuf >>>= n; bitCnt -= n; return v;
+    }
+    function huffman(lengths) {
+      const max = Math.max.apply(null, lengths);
+      const blCount = new Array(max + 1).fill(0);
+      lengths.forEach(l => { if (l) blCount[l]++; });
+      const next = new Array(max + 1).fill(0);
+      let code = 0;
+      for (let i = 1; i <= max; i++) { code = (code + blCount[i - 1]) << 1; next[i] = code; }
+      const map = {};
+      lengths.forEach((l, sym) => { if (l) map[l + ':' + (next[l]++)] = sym; });
+      return function () {
+        let c = 0;
+        for (let l = 1; l <= max; l++) { c = (c << 1) | bits(1); const s = map[l + ':' + c]; if (s !== undefined) return s; }
+        throw new Error('bad huffman code');
+      };
+    }
+    const LEN_BASE = [3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258];
+    const LEN_EXT = [0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0];
+    const DIST_BASE = [1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577];
+    const DIST_EXT = [0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13];
+    // zlib header 2 bytes
+    pos = 2;
+    let last = 0;
+    while (!last) {
+      last = bits(1);
+      const type = bits(2);
+      if (type === 0) {
+        bitBuf = 0; bitCnt = 0;
+        const len = bytes[pos] | (bytes[pos + 1] << 8); pos += 4;
+        for (let i = 0; i < len; i++) out.push(bytes[pos++]);
+        continue;
+      }
+      let litDec, distDec;
+      if (type === 1) {
+        const lit = [];
+        for (let i = 0; i < 288; i++) lit.push(i < 144 ? 8 : i < 256 ? 9 : i < 280 ? 7 : 8);
+        litDec = huffman(lit);
+        distDec = huffman(new Array(30).fill(5));
+      } else if (type === 2) {
+        const hlit = bits(5) + 257, hdist = bits(5) + 1, hclen = bits(4) + 4;
+        const order = [16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];
+        const clen = new Array(19).fill(0);
+        for (let i = 0; i < hclen; i++) clen[order[i]] = bits(3);
+        const cDec = huffman(clen);
+        const lengths = [];
+        while (lengths.length < hlit + hdist) {
+          const s = cDec();
+          if (s < 16) lengths.push(s);
+          else if (s === 16) { const prev = lengths[lengths.length - 1]; const rep = 3 + bits(2); for (let i = 0; i < rep; i++) lengths.push(prev); }
+          else if (s === 17) { const rep = 3 + bits(3); for (let i = 0; i < rep; i++) lengths.push(0); }
+          else { const rep = 11 + bits(7); for (let i = 0; i < rep; i++) lengths.push(0); }
+        }
+        litDec = huffman(lengths.slice(0, hlit));
+        distDec = huffman(lengths.slice(hlit));
+      } else throw new Error('bad deflate block');
+      for (;;) {
+        const sym = litDec();
+        if (sym < 256) out.push(sym);
+        else if (sym === 256) break;
+        else {
+          const li = sym - 257;
+          const len = LEN_BASE[li] + bits(LEN_EXT[li]);
+          const ds = distDec();
+          const dist = DIST_BASE[ds] + bits(DIST_EXT[ds]);
+          let start = out.length - dist;
+          for (let i = 0; i < len; i++) out.push(out[start++]);
+        }
+      }
+    }
+    return new Uint8Array(out);
+  }
+
+  // 站点把 m3u8 与 TS 分片包进 PNG 自定义块 roUd：首字节标志位，bit0=deflate 压缩
+  function unwrapPng(data) {
+    const bytes = data instanceof Uint8Array ? data : new Uint8Array(data || []);
+    const sig = [137, 80, 78, 71, 13, 10, 26, 10];
+    for (let i = 0; i < sig.length; i++) if (bytes[i] !== sig[i]) return bytes;
+    let off = sig.length;
+    while (off + 8 <= bytes.length) {
+      const len = ((bytes[off] << 24) | (bytes[off + 1] << 16) | (bytes[off + 2] << 8) | bytes[off + 3]) >>> 0;
+      const type = String.fromCharCode(bytes[off + 4], bytes[off + 5], bytes[off + 6], bytes[off + 7]);
+      const start = off + 8;
+      if (start + len > bytes.length) break;
+      if (type === 'roUd' && len > 1) {
+        const payload = bytes.subarray(start + 1, start + len);
+        return (bytes[start] & 1) ? inflateZlib(payload) : new Uint8Array(payload);
+      }
+      off = start + len + 4;
+    }
+    fail('UPSTREAM_CHANGED', '播放数据结构已变化');
   }
 
   return {
@@ -288,6 +387,10 @@ export default function (hg) {
             format: 'hls',
             label: '原画',
             headers: headers({ Referer: origin() + '/v/' + videoId }),
+            transforms: {
+              playlist: { type: 'plugin', name: 'rou-png' },
+              segment: { type: 'plugin', name: 'rou-png' },
+            },
           }],
         };
       },
@@ -305,6 +408,16 @@ export default function (hg) {
         if (!m) return null;
         return { mediaId: m[1] };
       },
+    },
+
+    transformResource(params) {
+      const out = unwrapPng(params && params.data);
+      return {
+        data: out,
+        contentType: params && params.kind === 'playlist'
+          ? 'application/vnd.apple.mpegurl'
+          : 'video/mp2t',
+      };
     },
   };
 }
