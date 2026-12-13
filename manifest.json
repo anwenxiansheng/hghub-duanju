@@ -1,0 +1,34 @@
+{
+  "description": "HGhub 短剧订阅：黄桃、黄果、91、肉视频短剧。接口参考 twobirdsfly/Hentai-Park（AGPL-3.0）适配器事实独立实现。",
+  "name": "短剧合集",
+  "plugins": [
+    {
+      "description": "黄桃短剧（aihuangdou.com）：首页推荐、AI短剧/漫剧/魔改分类、排行榜、搜索、详情分集与 HLS 播放。封面走站点 AES-CBC 图床协议；播放带 CDN 鉴权头。",
+      "id": "huangdou.source",
+      "name": "黄桃短剧",
+      "url": "plugins/huangdou.source.js",
+      "version": "1.0.0"
+    },
+    {
+      "description": "黄果短剧（huangguoai.com）：首页分区、分类与榜单、搜索、详情、HLS 播放与图文。封面走站点 AES-CBC 图床协议并剥掉会过期的 auth_key；取流按签名真实到期时间声明 expiresAt；空分类自动探测隐藏",
+      "id": "huangguo.source",
+      "name": "黄果短剧",
+      "url": "plugins/huangguo.source.js",
+      "version": "1.0.1"
+    },
+    {
+      "description": "91短剧（91crdjai.com）：推荐、成人短剧/漫剧/真人剧/成人视频分类、排行榜、搜索、详情分集与 HLS 播放。封面走站点 AES-CBC 图床协议；播放带 CDN 鉴权头。",
+      "id": "duanju91.source",
+      "name": "91短剧",
+      "url": "plugins/duanju91.source.js",
+      "version": "1.0.0"
+    },
+    {
+      "description": "肉视频短剧（rou.video）：AI短剧推荐、最新与标签分类、搜索、详情分集与 HLS 播放。每集对应独立视频 ID，播放走 /api/hls/ 接口。",
+      "id": "roushipin.source",
+      "name": "肉视频短剧",
+      "url": "plugins/roushipin.source.js",
+      "version": "1.0.0"
+    }
+  ]
+}
