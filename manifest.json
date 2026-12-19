@@ -1,5 +1,5 @@
 {
-  "description": "HGhub 成人短剧订阅：黄桃、黄果、91、肉视频、橙果、野果、绿果、柚子。黄桃/黄果/91/肉视频接口参考 twobirdsfly/Hentai-Park（AGPL-3.0）适配器事实独立实现；橙果直接引用上游 skfunghk/hghub-plugins；野果/绿果/柚子接口参考 guoapp 模块（guoapp-modules/yeguo、Mnyyds/lvguo-duanju、Mnyyds/youzi）事实独立实现。",
+  "description": "HGhub 成人短剧订阅：黄桃、黄果、91、肉视频、橙果、野果、绿果、柚子。黄桃/黄果/91/肉视频接口参考 twobirdsfly/Hentai-Park（AGPL-3.0）适配器事实独立实现；橙果/野果/绿果/柚子接口参考上游插件与 guoapp 模块事实独立实现（橙果封面 AES 解密修复版）。",
   "name": "成人短剧合集",
   "plugins": [
     {
@@ -31,11 +31,11 @@
       "version": "1.0.1"
     },
     {
-      "description": "橙果短剧（chengguodj.com）：首页分区、频道分页、搜索、详情与 HLS 直连；接口走 AES+签名自解，封面走站点 /_img 解密代理（成人内容）。上游：skfunghk/hghub-plugins",
+      "description": "橙果短剧（chengguodj.com）：首页分区、五个频道分页、搜索、详情与 HLS 直连；接口 AES+签名自解，加密封面插件内 AES 解密。",
       "id": "chengguo.source",
       "name": "橙果短剧",
-      "url": "https://raw.githubusercontent.com/skfunghk/hghub-plugins/main/plugins/chengguo.source.js",
-      "version": "1.0.3"
+      "url": "plugins/chengguo.source.js",
+      "version": "1.0.4"
     },
     {
       "description": "野果短剧（yeguodj.com）：探索列表、题材筛选分类、搜索、详情分集与 HLS 播放。接口响应 AES-CBC 加密，配置运行时从站点前端包刮取；封面走 AES-CBC 图床协议。",
