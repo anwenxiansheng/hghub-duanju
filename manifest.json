@@ -1,5 +1,5 @@
 {
-  "description": "HGhub 短剧订阅：黄桃、黄果、91、肉视频短剧。接口参考 twobirdsfly/Hentai-Park（AGPL-3.0）适配器事实独立实现。",
+  "description": "HGhub 短剧订阅：黄桃、黄果、91、肉视频、橙果、五五、星芽、短剧天堂。前四个接口参考 twobirdsfly/Hentai-Park（AGPL-3.0）适配器事实独立实现；后四个直接引用上游仓库插件，由上游各自维护更新。",
   "name": "短剧合集",
   "plugins": [
     {
@@ -28,6 +28,34 @@
       "id": "roushipin.source",
       "name": "肉视频短剧",
       "url": "plugins/roushipin.source.js",
+      "version": "1.0.1"
+    },
+    {
+      "description": "橙果短剧（chengguodj.com）：首页分区、频道分页、搜索、详情与 HLS 直连；接口走 AES+签名自解，封面走站点 /_img 解密代理（成人内容）。上游：skfunghk/hghub-plugins",
+      "id": "chengguo.source",
+      "name": "橙果短剧",
+      "url": "https://raw.githubusercontent.com/skfunghk/hghub-plugins/main/plugins/chengguo.source.js",
+      "version": "1.0.3"
+    },
+    {
+      "description": "五五短剧（duanju55.com）：首页轮播与推荐栏、剧情分类与题材标签分页、关键词搜索、详情与直连 HLS。上游：poisonhs/HGhub-Plugin",
+      "id": "duanju55.source",
+      "name": "五五短剧",
+      "url": "https://raw.githubusercontent.com/poisonhs/HGhub-Plugin/main/plugins/duanju55.source.js",
+      "version": "1.0.0"
+    },
+    {
+      "description": "星芽短剧 App 接口：分类、搜索、详情与直链播放。登录令牌保存在插件存储中。上游：CoderL98/hghub-plugins",
+      "id": "xingya",
+      "name": "星芽短剧",
+      "url": "https://raw.githubusercontent.com/CoderL98/hghub-plugins/main/plugins/xingya.js",
+      "version": "1.0.1"
+    },
+    {
+      "description": "短剧天堂（duanjutt.tv）：分类、详情与播放。搜索页有验证码，当前不提供搜索。上游：CoderL98/hghub-plugins",
+      "id": "duanjutt",
+      "name": "短剧天堂",
+      "url": "https://raw.githubusercontent.com/CoderL98/hghub-plugins/main/plugins/duanjutt.js",
       "version": "1.0.1"
     }
   ]
