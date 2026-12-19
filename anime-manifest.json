@@ -1,6 +1,6 @@
 {
   "name": "成人动漫合集",
-  "description": "HGhub 成人动漫订阅：Hanime1、H動漫 hanime16。插件直接引用上游仓库（CoderL98/hghub-plugins、poisonhs/HGhub-Plugin），上游更新后同步版本号，检查更新即可。",
+  "description": "HGhub 成人动漫（日本里番/肉番）订阅：Hanime1、H動漫 hanime16、禁漫天堂视频、H站里番。Hanime1/hanime16 直接引用上游仓库（CoderL98/hghub-plugins、poisonhs/HGhub-Plugin）；禁漫天堂视频/H站里番接口参考 guoapp 模块事实独立实现。",
   "plugins": [
     {
       "description": "Hanime1：分类、搜索、详情与直链播放。",
@@ -15,6 +15,20 @@
       "name": "H動漫 hanime16",
       "url": "https://raw.githubusercontent.com/poisonhs/HGhub-Plugin/main/plugins/hanime16.source.js",
       "version": "1.0.1"
+    },
+    {
+      "description": "禁漫天堂视频（18mh.net）：里番视频、全部动漫、同人热播与标签分类，搜索、详情与 HLS 播放。",
+      "id": "mh18.source",
+      "name": "禁漫天堂视频",
+      "url": "plugins/mh18.source.js",
+      "version": "1.0.0"
+    },
+    {
+      "description": "H站里番（hentaigasm.com）：最新里番与无码/触手/百合等分类，搜索、详情与直链播放（英文站）。",
+      "id": "chaoliuav.source",
+      "name": "H站里番",
+      "url": "plugins/chaoliuav.source.js",
+      "version": "1.0.0"
     }
   ]
 }
