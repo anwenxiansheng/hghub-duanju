@@ -1,5 +1,5 @@
 {
-  "description": "HGhub 成人短剧订阅：黄桃、黄果、91、肉视频、橙果、野果、绿果、柚子。黄桃/黄果/91/肉视频接口参考 twobirdsfly/Hentai-Park（AGPL-3.0）适配器事实独立实现；橙果/野果/绿果/柚子接口参考上游插件与 guoapp 模块事实独立实现（橙果封面 AES 解密修复版）。",
+  "description": "HGhub 成人短剧订阅：黄桃、黄果、91、肉视频、橙果、野果、绿果、柚子、香蕉。接口参考上游插件与 guoapp 模块事实独立实现（橙果封面 AES 解密修复版）。",
   "name": "成人短剧合集",
   "plugins": [
     {
@@ -56,6 +56,13 @@
       "id": "youzi.source",
       "name": "柚子短剧",
       "url": "plugins/youzi.source.js",
+      "version": "1.0.0"
+    },
+    {
+      "description": "香蕉短剧（xjdj02.com）：AI短剧/AI漫剧/AI换脸/AI魔改分类与标签，搜索、详情选集与 HLS 播放。列表封面为轮换密钥加密图，暂显示占位，详情封面正常。",
+      "id": "xiangjiao.source",
+      "name": "香蕉短剧",
+      "url": "plugins/xiangjiao.source.js",
       "version": "1.0.0"
     }
   ]
