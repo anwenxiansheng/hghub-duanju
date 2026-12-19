@@ -1,5 +1,5 @@
 {
-  "description": "HGhub 短剧订阅：黄桃、黄果、91、肉视频、橙果、五五、星芽、短剧天堂。前四个接口参考 twobirdsfly/Hentai-Park（AGPL-3.0）适配器事实独立实现；后四个直接引用上游仓库插件，由上游各自维护更新。",
+  "description": "HGhub 短剧订阅：黄桃、黄果、91、肉视频、橙果、五五、星芽、短剧天堂、短剧网123、短剧大全、爱玉短剧。前四个接口参考 twobirdsfly/Hentai-Park（AGPL-3.0）适配器事实独立实现；其余直接引用上游仓库插件，由上游各自维护更新。",
   "name": "短剧合集",
   "plugins": [
     {
@@ -57,6 +57,27 @@
       "name": "短剧天堂",
       "url": "https://raw.githubusercontent.com/CoderL98/hghub-plugins/main/plugins/duanjutt.js",
       "version": "1.0.1"
+    },
+    {
+      "description": "短剧网123（djw123.com）：免费短剧专站，全集与分集版并存，多线路切换；搜索需滑一次安全验证。上游：Rensr0/hghub-plugins",
+      "id": "djw123",
+      "name": "短剧网123",
+      "url": "https://raw.githubusercontent.com/Rensr0/hghub-plugins/main/plugins/djw123/djw123.js",
+      "version": "1.0.3"
+    },
+    {
+      "description": "短剧大全（djdq.org）：万余部短剧聚合，最新/完结/榜单/真人/AI漫剧分类，分集线与合集线并存。上游：Rensr0/hghub-plugins",
+      "id": "djdq",
+      "name": "短剧大全",
+      "url": "https://raw.githubusercontent.com/Rensr0/hghub-plugins/main/plugins/djdq/djdq.js",
+      "version": "1.0.4"
+    },
+    {
+      "description": "爱玉短剧（aiyushort.com）：真人剧、漫剧、AI剧，题材/年份筛选，签名地址起播快。上游：Rensr0/hghub-plugins",
+      "id": "aiyushort",
+      "name": "爱玉短剧",
+      "url": "https://raw.githubusercontent.com/Rensr0/hghub-plugins/main/plugins/aiyushort/aiyushort.js",
+      "version": "1.2.3"
     }
   ]
 }
